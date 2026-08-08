@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Processo Seletivo: Especialista Firebase | IndustriaTech</title>
+  <!-- Ícones via FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    /* ==========================================================================
+       1. VARIAVEIS E REGRAS GERAIS
+       ========================================================================== */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --secondary: #0f172a;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --accent-green: #16a34a;
+      --accent-orange: #ea580c;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       2. CABEÇALHO / HERO SECTION
+       ========================================================================== */
+    header {
+      background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%);
+      color: #fff;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #38bdf8;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: #94a3b8;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       3. ESTRUTURA PRINCIPAL E NAVEGAÇÃO POR ABAS (TABS)
+       ========================================================================== */
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border-color);
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.8rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 6px 6px 0 0;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background-color: #f1f5f9;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom: 3px solid var(--primary);
+      background-color: #fff;
+    }
+
+    /* ==========================================================================
+       4. CONTEÚDO DAS PAINÉIS
+       ========================================================================== */
+    .tab-content {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      color: var(--secondary);
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      margin: 1.2rem 0 0.6rem 0;
+    }
+
+    p { margin-bottom: 1rem; }
+
+    ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    li { margin-bottom: 0.5rem; }
+
+    /* ==========================================================================
+       5. COMPONENTES ESPECÍFICOS (CARDS, TABELAS, TIMELINE)
+       ========================================================================== */
+    /* Grid de Criterios */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .card-criteria {
+      padding: 1.2rem;
+      border-radius: 6px;
+      border-left: 4px solid;
+    }
+
+    .card-essential {
+      background-color: #f0fdf4;
+      border-color: var(--accent-green);
+    }
+
+    .card-desirable {
+      background-color: #fff7ed;
+      border-color: var(--accent-orange);
+    }
+
+    /* Tabela de Etapas */
+    .table-custom {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .table-custom th, .table-custom td {
+      border: 1px solid var(--border-color);
+      padding: 0.8rem;
+      text-align: left;
+    }
+
+    .table-custom th {
+      background-color: #f8fafc;
+      color: var(--secondary);
+    }
+
+    /* Roteiro de Perguntas */
+    .question-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .question-box strong {
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .question-box span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Timeline de Cronograma */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      margin-top: 1rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.75rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--border-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 0.25rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .badge-time {
+      display: inline-block;
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .nav-tabs { flex-wrap: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO DA EMPRESA -->
+  <header>
+    <div class="brand"><i class="fa-solid fa-industry"></i> IndustriaTech Solutions</div>
+    <h1>Processo Seletivo: Desenvolvedor Especialista Firebase</h1>
+    <p>Documentação técnica e diretrizes de recrutamento e seleção para contratação imediata.</p>
+  </header>
+
+  <div class="container">
+
+    <!-- NAVEGAÇÃO DAS ETAPAS DO RH/TÉCNICO -->
+    <nav class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('visao-geral')"><i class="fa-solid fa-list-check"></i> Visão Geral</button>
+      <button class="tab-btn" onclick="switchTab('criterios')"><i class="fa-solid fa-sliders"></i> Critérios</button>
+      <button class="tab-btn" onclick="switchTab('teste-tecnico')"><i class="fa-solid fa-code"></i> Teste Técnico</button>
+      <button class="tab-btn" onclick="switchTab('entrevistas')"><i class="fa-solid fa-comments"></i> Roteiros de Entrevista</button>
+      <button class="tab-btn" onclick="switchTab('cronograma')"><i class="fa-solid fa-calendar-days"></i> Cronograma</button>
+    </nav>
+
+    <!-- ABA 1: VISÃO GERAL -->
+    <section id="visao-geral" class="tab-content active">
+      <h2><i class="fa-solid fa-diagram-project"></i> Visão Geral do Processo Seletivo</h2>
+      <p>Este processo foi estruturado para identificar profissionais altamente qualificados no ecossistema <strong>Firebase</strong>, garantindo capacidade prática de entrega em arquiteturas Serverless e aderência cultural à equipe.</p>
+      
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th>Etapa</th>
+            <th>Foco Principal</th>
+            <th>Responsável</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Triagem de Currículo</strong></td>
+            <td>Análise de histórico prático, regras de segurança NoSQL e arquitetura Serverless.</td>
+            <td>Recrutador / Tech Lead</td>
+          </tr>
+          <tr>
+            <td><strong>2. Teste Técnico Prático</strong></td>
+            <td>Resolução de problema real utilizando Firestore, Auth e Cloud Functions.</td>
+            <td>Candidato (Assíncrono)</td>
+          </tr>
+          <tr>
+            <td><strong>3. Entrevista Técnica</strong></td>
+            <td>Code Review do teste, decisões de arquitetura e mitigação de custos/escalabilidade.</td>
+            <td>Especialista / Tech Lead</td>
+          </tr>
+          <tr>
+            <td><strong>4. Entrevista Comportamental</strong></td>
+            <td>Resolução de conflitos, trabalho em equipe e alinhamento cultural.</td>
+            <td>Recrutador de RH</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ABA 2: CRITÉRIOS DE AVALIAÇÃO -->
+    <section id="criterios" class="tab-content">
+      <h2><i class="fa-solid fa-sliders"></i> Critérios de Avaliação</h2>
+      <p>Medição de competências indispensáveis versus habilidades complementares que agregam valor ao time.</p>
+
+      <div class="grid-2">
+        <div class="card-criteria card-essential">
+          <h3 style="color: var(--accent-green);"><i class="fa-solid fa-circle-check"></i> Essencial (Inflexível)</h3>
+          <ul>
+            <li><strong>Firebase em Produção:</strong> Mínimo de 2 anos de experiência utilizando Firestore ou Realtime Database em aplicações reais.</li>
+            <li><strong>Security Rules:</strong> Capacidade comprovada de estruturar regras de segurança rigorosas (`firestore.rules`).</li>
+            <li><strong>Cloud Functions:</strong> Domínio em Node.js/TypeScript para automação Serverless e integração via triggers/webhooks.</li>
+            <li><strong>Autenticação:</strong> Implementação de fluxos OAuth, tokens e Custom Claims.</li>
+          </ul>
+        </div>
+
+        <div class="card-criteria card-desirable">
+          <h3 style="color: var(--accent-orange);"><i class="fa-solid fa-star"></i> Desejável (Diferencial)</h3>
+          <ul>
+            <li><strong>DevOps & CI/CD:</strong> Uso de Firebase CLI e GitHub Actions para deploys automatizados em múltiplos ambientes (Staging/Prod).</li>
+            <li><strong>Firebase Emulator Suite:</strong> Prática com testes locais e desacoplados antes do deploy na nuvem.</li>
+            <li><strong>Analytics & Performance:</strong> Experiência com Crashlytics, Remote Config e BigQuery Export.</li>
+            <li><strong>Integração Front-end:</strong> Domínio sólido em React, Flutter ou Node.js.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: TESTE TÉCNICO -->
+    <section id="teste-tecnico" class="tab-content">
+      <h2><i class="fa-solid fa-code"></i> Desafio Técnico Prático</h2>
+      <p>O candidato deverá implementar uma solução reduzida dentro do prazo de <strong>48 horas</strong> (estimativa de dedicação: 3 a 5 horas de código).</p>
+
+      <h3>Desafio: Sistema de Gestão de Ordens de Produção (IoT / Industrial)</h3>
+      <p><strong>Cenário:</strong> Nossa fábrica necessita de um serviço para registrar atualizações de status de máquinas em tempo real e aplicar regras de alerta caso ultrapassem limites operacionais.</p>
+
+      <div class="question-box">
+        <strong>Requisitos Técnicos:</strong>
+        <ul>
+          <li><strong>Autenticação & Roles:</strong> Criar fluxo de Login utilizando Firebase Auth. Definir papéis (`Admin` e `Operador`) usando Custom Claims.</li>
+          <li><strong>Firestore & Realtime:</strong> Modelar coleção `ordens_producao` no Firestore. Aplicar Security Rules para que apenas `Admin` altere permissões, enquanto `Operadores` alteram apenas status.</li>
+          <li><strong>Cloud Function:</strong> Desenvolver uma função acionada ao atualizar uma ordem. Se o status mudar para "FALHA_CRITICA", disparar log de alerta e registro de notificação no banco de dados.</li>
+          <li><strong>Persistência Offline:</strong> Garantir no código a habilitação do SDK para suporte offline.</li>
+        </ul>
+      </div>
+
+      <h3>O que será avaliado no Code Review:</h3>
+      <ul>
+        <li>Organização do código, clareza e padrão de projeto.</li>
+        <li>Estrutura e eficiência das consultas NoSQL (evitando leituras desnecessárias/custos).</li>
+        <li>Uso apropriado e seguro das <strong>Security Rules</strong>.</li>
+        <li>Qualidade dos tratamento de erros e tipagem (TypeScript é um diferencial).</li>
+      </ul>
+    </section>
+
+    <!-- ABA 4: ROTEIROS DE ENTREVISTA -->
+    <section id="entrevistas" class="tab-content">
+      <h2><i class="fa-solid fa-comments"></i> Roteiros de Entrevista</h2>
+
+      <h3>1. Roteiro Técnico (Tech Lead / Arqueto)</h3>
+      
+      <div class="question-box">
+        <strong>Pergunta 1: Arquitetura e Modelagem NoSQL</strong>
+        <p>"Como você decide entre usar Firestore vs Realtime Database? Como modela relações de 1 para N ou N para N evitando exceder limites de leitura/escrita?"</p>
+        <span>Objetivo: Avaliar compreensão prática de custos, limites de concorrência e desnormalização de dados.</span>
+      </div>
+
+      <div class="question-box">
+        <strong>Pergunta 2: Segurança & Concorrência</strong>
+        <p>"Como você impede que duas transações concorrentes alterem o mesmo registro simultaneamente no Firestore? Como você testa suas Security Rules?"</p>
+        <span>Objetivo: Verificar se domina `Transactions`, `Batched Writes` e o uso do `Firebase Emulator`.</span>
+      </div>
+
+      <div class="question-box">
+        <strong>Pergunta 3: Gestão de Custos e Escalabilidade</strong>
+        <p>"Você já enfrentou uma cobrança inesperada ou alto consumo no Firebase? Qual foi a causa raiz e como resolveu?"</p>
+        <span>Objetivo: Identificar experiência prática com vazamentos de listeners (`onSnapshot`), consultas sem índice ou loops em Cloud Functions.</span>
+      </div>
+
+      <h3 style="margin-top: 2rem;">2. Roteiro Comportamental (Recrutador RH)</h3>
+
+      <div class="question-box">
+        <strong>Pergunta 1: Trabalho em Equipe & Comunicação</strong>
+        <p>"Descreva uma situação em que você precisou convencer uma equipe a adotar uma solução Serverless (ou NoSQL) em vez de um banco relacional tradicional. Como foi a abordagem?"</p>
+        <span>Objetivo: Avaliar poder de persuasão, clareza técnica e perfil colaborativo.</span>
+      </div>
+
+      <div class="question-box">
+        <strong>Pergunta 2: Gestão de Pressão e Incidentes</strong>
+        <p>"Me conte sobre um momento em que um deploy em produção gerou um incidente grave ou indisponibilidade. Como gerenciou a crise?"</p>
+        <span>Objetivo: Medir resiliência, senso de urgência e capacidade de resolução sob pressão.</span>
+      </div>
+    </section>
+
+    <!-- ABA 5: CRONOGRAMA -->
+    <section id="cronograma" class="tab-content">
+      <h2><i class="fa-solid fa-calendar-days"></i> Cronograma do Processo Seletivo</h2>
+      <p>Tempo total estimado por candidato: <strong>7 a 10 dias úteis</strong>.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="badge-time">Dia 1 - 2</span>
+          <h3>Triagem Inicial & Alinhamento de Perfil</h3>
+          <p>Análise curricular dos candidatos cadastrados e triagem técnica pelo recrutador.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="badge-time">Dia 3 - 5</span>
+          <h3>Envio e Resolução do Teste Técnico</h3>
+          <p>Candidato recebe o desafio prático e tem até 48h para envio do repositório contendo o código e instrução de execução.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="badge-time">Dia 6 - 7</span>
+          <h3>Avaliação Técnica do Código & Entrevista Técnica</h3>
+          <p>Correção pelo time de engenharia e agendamento da entrevista técnica (45 a 60 min) para defesa do código e arquitetura.</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="badge-time">Dia 8 - 9</span>
+          <h3>Entrevista Comportamental (RH)</h3>
+          <p>Alinhamento de expectativa salarial, avaliação de cultural fit e esclarecimento de dúvidas do candidato (45 min).</p>
+        </div>
+
+        <div class="timeline-item">
+          <span class="badge-time">Dia 10</span>
+          <h3>Proposta & Onboarding</h3>
+          <p>Envio da proposta formal para o candidato aprovado e envio dos feedbacks para os demais participantes.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- LOGICA JAVASCRIPT -->
+  <script>
+    // Função para alternar abas
+    function switchTab(tabId) {
+      // Ocultar todos os conteúdos
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+
+      // Desativar botões
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Mostrar aba selecionada
+      document.getElementById(tabId).classList.add('active');
+
+      // Ativar botão clicado
+      event.currentTarget.classList.add('active');
+    }
+  </script>
+</body>
+</html>
